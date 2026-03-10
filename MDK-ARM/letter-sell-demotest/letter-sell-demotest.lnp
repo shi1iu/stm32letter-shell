@@ -1,0 +1,27 @@
+--cpu Cortex-M3
+"letter-sell-demotest\startup_stm32f100xb.o"
+"letter-sell-demotest\main.o"
+"letter-sell-demotest\stm32f1xx_it.o"
+"letter-sell-demotest\stm32f1xx_hal_msp.o"
+"letter-sell-demotest\stm32f1xx_hal_gpio_ex.o"
+"letter-sell-demotest\stm32f1xx_hal_uart.o"
+"letter-sell-demotest\stm32f1xx_hal.o"
+"letter-sell-demotest\stm32f1xx_hal_rcc.o"
+"letter-sell-demotest\stm32f1xx_hal_rcc_ex.o"
+"letter-sell-demotest\stm32f1xx_hal_gpio.o"
+"letter-sell-demotest\stm32f1xx_hal_dma.o"
+"letter-sell-demotest\stm32f1xx_hal_cortex.o"
+"letter-sell-demotest\stm32f1xx_hal_pwr.o"
+"letter-sell-demotest\stm32f1xx_hal_flash.o"
+"letter-sell-demotest\stm32f1xx_hal_flash_ex.o"
+"letter-sell-demotest\stm32f1xx_hal_exti.o"
+"letter-sell-demotest\system_stm32f1xx.o"
+"letter-sell-demotest\shell.o"
+"letter-sell-demotest\shell_cmd_list.o"
+"letter-sell-demotest\shell_companion.o"
+"letter-sell-demotest\shell_ext.o"
+"letter-sell-demotest\shell_port.o"
+--strict --scatter "letter-sell-demotest\letter-sell-demotest.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "letter-sell-demotest.map" -o letter-sell-demotest\letter-sell-demotest.axf
