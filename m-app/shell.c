@@ -368,9 +368,9 @@ static void shellWritePrompt(Shell *shell, unsigned char newline)
             shellWriteString(shell, "\r\n");
         }
         shellWriteString(shell, shell->info.user->data.user.name);
-        shellWriteString(shell, ":");
-        shellWriteString(shell, shell->info.path ? shell->info.path : "/");
-        shellWriteString(shell, "$ ");
+        shellWriteString(shell, "<<  ");
+        //shellWriteString(shell, shell->info.path ? shell->info.path : "/");
+        //shellWriteString(shell, "$ ");
     }
     else
     {

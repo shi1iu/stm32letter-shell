@@ -21,8 +21,11 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "stdio.h"
 #include "shell.h"              
 #include "shell_port.h"
+#include "leaf_ota.h"
+#include "bootapp.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -45,6 +48,7 @@ UART_HandleTypeDef huart1;
 
 /* USER CODE BEGIN PV */
 char recv_buf = 0; 
+volatile uint8_t g_uart_has_data = 0;   // data arrived
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -57,6 +61,11 @@ static void MX_USART1_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+int fputc(int ch, FILE *f)
+{
+    HAL_UART_Transmit(&huart1, (uint8_t *)&ch,1, 0xFFFF);
+    return ch;
+}
 
 /* USER CODE END 0 */
 
@@ -92,7 +101,8 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
 	HAL_UART_Receive_IT(&huart1, (uint8_t*)&recv_buf, 1);
-	userShellInit();
+	//userShellInit();
+	BOOTCountdown();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -100,8 +110,17 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+		//userShellInit();
     /* USER CODE BEGIN 3 */
+	if(1 == g_uart_has_data)
+	{
+		userShellInit();
+		while(1)
+	{
+	}
+	
+	}
+	Start_BootLoader();
   }
   /* USER CODE END 3 */
 }
@@ -203,6 +222,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 		shellHandler(&shell, recv_buf);
 
 		HAL_UART_Receive_IT(&huart1, (uint8_t*)&recv_buf, 1);
+		g_uart_has_data = 1;
     }
 }
 /* USER CODE END 4 */

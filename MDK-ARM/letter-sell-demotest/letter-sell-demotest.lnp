@@ -21,7 +21,9 @@
 "letter-sell-demotest\shell_companion.o"
 "letter-sell-demotest\shell_ext.o"
 "letter-sell-demotest\shell_port.o"
---strict --scatter "letter-sell-demotest\letter-sell-demotest.sct"
+"letter-sell-demotest\leaf_ota.o"
+"letter-sell-demotest\bootapp.o"
+--library_type=microlib --strict --scatter "letter-sell-demotest\letter-sell-demotest.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers
 --list "letter-sell-demotest.map" -o letter-sell-demotest\letter-sell-demotest.axf

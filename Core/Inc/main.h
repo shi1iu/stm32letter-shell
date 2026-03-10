@@ -41,7 +41,7 @@ extern "C" {
 
 /* Exported constants --------------------------------------------------------*/
 /* USER CODE BEGIN EC */
-
+extern volatile uint8_t g_uart_has_data;
 /* USER CODE END EC */
 
 /* Exported macro ------------------------------------------------------------*/
